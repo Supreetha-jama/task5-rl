@@ -10,7 +10,7 @@ spec:
       containers:
       - name: main
         image: pytorch/pytorch:latest
-        command: ["bash", "-c", "apt-get update && apt-get install -y swig build-essential git && pip install 'gymnasium[box2d]' 'stable-baselines3[extra]' && git clone https://github.com/Supreetha-jama/task5-rl.git /tmp/task5-rl && cd /tmp/task5-rl && python train.py"]
+        command: ["bash", "-c", "apt-get update && apt-get install -y swig build-essential git && pip install 'gymnasium[box2d]' 'stable-baselines3[extra]' && pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126 && git clone https://github.com/Supreetha-jama/task5-rl.git /tmp/task5-rl && cd /tmp/task5-rl && python train.py"]
         resources:
           requests:
             cpu: "4"
